@@ -146,7 +146,7 @@ Executed via [src/clean_data.py](src/clean_data.py) and audited in [docs/data_qu
 
 - **KPI Governance:** Full SQL + DAX formulas documented in [docs/kpi_definitions.md](docs/kpi_definitions.md).
 - **Power BI Project:** [powerbi/Sales_Performance_Dashboard.pbip](powerbi/Sales_Performance_Dashboard.pbip) (TMDL semantic model + 22 DAX measures in [measures.dax](powerbi/dax/measures.dax) + executive theme in [sales_theme.json](powerbi/theme/sales_theme.json)).
-- **4 Dashboard Pages:** `Sales Overview`, `Product Analysis`, `Regional Analysis`, `Customer Analysis` (+ `Order Tooltip` page and 5 synced slicers).
+- **5 Dashboard Pages & 50 PBIR Visuals:** `Sales Overview` (14 visuals), `Product Analysis` (11 visuals), `Regional Analysis` (11 visuals), `Customer Analysis` (13 visuals), and `Order Tooltip` (1 multi-row card tooltip page), with 5 synced slicers across Pages 1–4.
 
 ### Dashboard Screenshots
 Power BI Desktop is not installed in the build environment, so visual rendering and `.pbix` export remain a final local step (see [Power BI Setup Guide](powerbi/docs/powerbi_setup_guide.md) and [Screenshot Capture Checklist](docs/demo_video_script.md#part-2-screenshot-capture-checklist-once-opened-in-power-bi-desktop)):
@@ -206,7 +206,7 @@ Sales-Performance-Dashboard/
 ├── powerbi/
 │   ├── Sales_Performance_Dashboard.pbip
 │   ├── Sales_Performance_Dashboard.SemanticModel/   # TMDL star schema + 22 DAX measures
-│   ├── Sales_Performance_Dashboard.Report/          # PBIR 4-page layout + theme
+│   ├── Sales_Performance_Dashboard.Report/          # PBIR 5-page report (50 visuals) + theme
 │   ├── dax/                     # Standalone measures.dax catalog
 │   ├── theme/                   # Corporate Navy/Teal theme JSON
 │   └── docs/                    # Data model, dashboard design, and setup guide

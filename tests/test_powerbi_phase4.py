@@ -89,8 +89,15 @@ class TestPowerBIPhase4(unittest.TestCase):
             "MoM Sales Growth %",
             "Previous Year Sales",
             "YoY Sales Growth %",
-            "Sales Contribution %",
             "Running Total Sales",
+            "Sales Contribution %",
+            "Product Sales Rank",
+            "Product Profit Rank",
+            "Customer Sales Rank",
+            "Sales by Ship Date",
+            "Average Shipping Days",
+            "Repeat Customers",
+            "Repeat Customer Sales %",
         ]
 
         measures_tmdl = (SM_DIR / "definition" / "tables" / "_Measures.tmdl").read_text(
@@ -198,10 +205,104 @@ class TestPowerBIPhase4(unittest.TestCase):
         self.assertGreater(int(west["order_id"].nunique()), 0)
         self.assertLess(int(west["order_id"].nunique()), total_orders)
 
-        # Verify Running Total Sales reaches exact Total Sales on latest month
+        # Sales & Profit sanity on Monthly & Yearly
         monthly = joined.groupby("year_month")["sales"].sum().sort_index()
         running = monthly.cumsum()
         self.assertAlmostEqual(float(running.iloc[-1]), total_sales, places=4)
+
+    def test_pbir_pages_visuals_layout_and_field_references(self) -> None:
+        # Build lookup of valid columns and measures from TMDL files
+        valid_columns: dict[str, set[str]] = {}
+        valid_measures: set[str] = set()
+        for tmdl_path in (SM_DIR / "definition" / "tables").glob("*.tmdl"):
+            table_name = tmdl_path.stem
+            text = tmdl_path.read_text(encoding="utf-8")
+            cols = set(re.findall(r"^\tcolumn\s+([^\s']+)", text, flags=re.MULTILINE))
+            valid_columns[table_name] = cols
+            if table_name == "_Measures":
+                valid_measures.update(re.findall(r"^\tmeasure\s+'([^']+)'\s*=", text, flags=re.MULTILINE))
+
+        pages_meta = json.loads((RPT_DIR / "definition" / "pages" / "pages.json").read_text(encoding="utf-8"))
+        expected_pages = [
+            "page01SalesOverview",
+            "page02ProductAnalysis",
+            "page03RegionalAnalysis",
+            "page04CustomerAnalysis",
+            "page05OrderTooltip",
+        ]
+        self.assertEqual(pages_meta["pageOrder"], expected_pages)
+
+        def _extract_refs(node: object) -> list[tuple[str, str, str]]:
+            refs: list[tuple[str, str, str]] = []
+            if isinstance(node, dict):
+                if "Column" in node and isinstance(node["Column"], dict):
+                    col_d = node["Column"]
+                    ent = col_d.get("Expression", {}).get("SourceRef", {}).get("Entity")
+                    prop = col_d.get("Property")
+                    if ent and prop:
+                        refs.append(("Column", ent, prop))
+                if "Measure" in node and isinstance(node["Measure"], dict):
+                    meas_d = node["Measure"]
+                    ent = meas_d.get("Expression", {}).get("SourceRef", {}).get("Entity")
+                    prop = meas_d.get("Property")
+                    if ent and prop:
+                        refs.append(("Measure", ent, prop))
+                for val in node.values():
+                    refs.extend(_extract_refs(val))
+            elif isinstance(node, list):
+                for item in node:
+                    refs.extend(_extract_refs(item))
+            return refs
+
+        total_visuals = 0
+        for page_name in expected_pages:
+            page_dir = RPT_DIR / "definition" / "pages" / page_name
+            page_obj = json.loads((page_dir / "page.json").read_text(encoding="utf-8"))
+            v_files = sorted((page_dir / "visuals").glob("*/visual.json"))
+            self.assertGreater(len(v_files), 0, f"No visuals on page {page_name}")
+
+            rects = []
+            slicers_seen: set[str] = set()
+            for vf in v_files:
+                vis = json.loads(vf.read_text(encoding="utf-8"))
+                total_visuals += 1
+                pos = vis["position"]
+                self.assertGreaterEqual(pos["x"], 0)
+                self.assertGreaterEqual(pos["y"], 0)
+                self.assertLessEqual(pos["x"] + pos["width"], page_obj["width"])
+                self.assertLessEqual(pos["y"] + pos["height"], page_obj["height"])
+                rects.append((vis["name"], pos))
+
+                # Validate every Column / Measure field reference against TMDL
+                for kind, ent, prop in _extract_refs(vis):
+                    if kind == "Column":
+                        self.assertIn(ent, valid_columns, f"Unknown entity {ent} in {vf}")
+                        self.assertIn(prop, valid_columns[ent], f"Unknown column {ent}.{prop} in {vf}")
+                    else:
+                        self.assertEqual(ent, "_Measures", f"Measure {prop} must reference _Measures in {vf}")
+                        self.assertIn(prop, valid_measures, f"Unknown measure {prop} in {vf}")
+
+                if vis["visual"]["visualType"] == "slicer":
+                    slicers_seen.add(vis["visual"]["syncGroup"]["groupName"])
+
+            # Verify zero overlapping visuals on every page
+            for i, (n1, r1) in enumerate(rects):
+                for n2, r2 in rects[i + 1 :]:
+                    ox = r1["x"] < r2["x"] + r2["width"] and r1["x"] + r1["width"] > r2["x"]
+                    oy = r1["y"] < r2["y"] + r2["height"] and r1["y"] + r1["height"] > r2["y"]
+                    self.assertFalse(ox and oy, f"Overlapping visuals on {page_name}: {n1} and {n2}")
+
+            if page_name != "page05OrderTooltip":
+                self.assertEqual(
+                    slicers_seen,
+                    {"OrderDateSync", "RegionSync", "CategorySync", "SegmentSync", "ShipModeSync"},
+                )
+            else:
+                self.assertEqual(page_obj.get("type"), "Tooltip")
+                self.assertEqual(page_obj.get("visibility"), "HiddenInViewMode")
+                self.assertEqual(page_obj.get("pageBinding", {}).get("type"), "Tooltip")
+
+        self.assertEqual(total_visuals, 50)
 
 
 if __name__ == "__main__":

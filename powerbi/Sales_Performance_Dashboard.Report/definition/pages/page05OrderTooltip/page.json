@@ -3,8 +3,12 @@
   "name": "page05OrderTooltip",
   "displayName": "Order Tooltip",
   "displayOption": "ActualSize",
-  "height": 240,
-  "width": 320,
+  "height": 280,
+  "width": 420,
   "type": "Tooltip",
-  "visibility": "HiddenInViewMode"
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "OrderTooltipBinding",
+    "type": "Tooltip"
+  }
 }

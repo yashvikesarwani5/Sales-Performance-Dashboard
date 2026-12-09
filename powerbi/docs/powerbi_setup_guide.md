@@ -40,17 +40,8 @@ Power BI Desktop (`PBIDesktop.exe`) is not installed in this environment, so a b
    - **Total Orders:** `5,009`
    - **Profit Margin %:** `12.47%`
 
-### 4. Place Visuals & Slicers on the 4 Report Pages
-Use the exact visual specs and slicer panel defined in [dashboard_documentation.md](file:///c:/Users/yashv/OneDrive/Desktop/Sales-Performance-Dashboard/powerbi/docs/dashboard_documentation.md) for:
-- **Sales Overview**
-- **Product Analysis**
-- **Regional Analysis**
-- **Customer Analysis**
-- **Order Tooltip** (configure as Tooltip page)
-
-Add a **Reset Filters** button linked to a bookmark with all 5 slicers (`Order Date`, `Region`, `Category`, `Segment`, `Ship Mode`) cleared.
-
-### 5. Export the Genuine `.pbix` File
-1. Click **File → Save as**.
-2. Choose **Power BI report files (`*.pbix`)**.
-3. Save as: `powerbi/Sales_Performance_Dashboard.pbix`.
+### 4. Verify Visuals & Export the Genuine `.pbix` File
+All 5 pages (`Sales Overview`, `Product Analysis`, `Regional Analysis`, `Customer Analysis`, `Order Tooltip`) and 50 PBIR visual definitions (`visual.json`) are already built in [Sales_Performance_Dashboard.Report](file:///c:/Users/yashv/OneDrive/Desktop/Sales-Performance-Dashboard/powerbi/Sales_Performance_Dashboard.Report):
+1. Click through all 4 visible pages to verify charts, Top 10 filters, US filled map (ensure **Map and Filled Map visuals** are enabled in **Options → Global → Security**), and synced slicers.
+2. Hover over data points to verify the `Order Tooltip` page renders cleanly.
+3. Click **File → Save as** → **Power BI report files (`*.pbix`)** and save as `powerbi/Sales_Performance_Dashboard.pbix`.

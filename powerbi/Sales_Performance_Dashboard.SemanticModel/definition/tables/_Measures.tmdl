@@ -94,7 +94,7 @@ table _Measures
 		displayFolder: 04 Operations & Customers
 		lineageTag: 22220006-0000-0000-0000-000000000116
 
-	measure 'Avg Shipping Days' = AVERAGE ( FACT_SALES[shipping_days] )
+	measure 'Average Shipping Days' = AVERAGE ( FACT_SALES[shipping_days] )
 		formatString: 0.0
 		displayFolder: 04 Operations & Customers
 		lineageTag: 22220006-0000-0000-0000-000000000117
