@@ -3,52 +3,52 @@ table _Measures
 
 	measure 'Total Sales' = SUM ( FACT_SALES[sales] )
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		displayFolder: "01 Core KPIs"
+		displayFolder: 01 Core KPIs
 		lineageTag: 22220006-0000-0000-0000-000000000101
 
 	measure 'Total Profit' = SUM ( FACT_SALES[profit] )
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		displayFolder: "01 Core KPIs"
+		displayFolder: 01 Core KPIs
 		lineageTag: 22220006-0000-0000-0000-000000000102
 
 	measure 'Total Orders' = DISTINCTCOUNT ( FACT_SALES[order_id] )
 		formatString: #,0
-		displayFolder: "01 Core KPIs"
+		displayFolder: 01 Core KPIs
 		lineageTag: 22220006-0000-0000-0000-000000000103
 
 	measure 'Total Quantity' = SUM ( FACT_SALES[quantity] )
 		formatString: #,0
-		displayFolder: "01 Core KPIs"
+		displayFolder: 01 Core KPIs
 		lineageTag: 22220006-0000-0000-0000-000000000104
 
 	measure 'Average Order Value' = DIVIDE ( [Total Sales], [Total Orders], 0 )
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		displayFolder: "01 Core KPIs"
+		displayFolder: 01 Core KPIs
 		lineageTag: 22220006-0000-0000-0000-000000000105
 
 	measure 'Profit Margin %' = DIVIDE ( [Total Profit], [Total Sales], 0 )
 		formatString: 0.00%
-		displayFolder: "01 Core KPIs"
+		displayFolder: 01 Core KPIs
 		lineageTag: 22220006-0000-0000-0000-000000000106
 
 	measure 'Total Customers' = DISTINCTCOUNT ( FACT_SALES[customer_key] )
 		formatString: #,0
-		displayFolder: "01 Core KPIs"
+		displayFolder: 01 Core KPIs
 		lineageTag: 22220006-0000-0000-0000-000000000107
 
 	measure 'Total Products' = DISTINCTCOUNT ( FACT_SALES[product_key] )
 		formatString: #,0
-		displayFolder: "01 Core KPIs"
+		displayFolder: 01 Core KPIs
 		lineageTag: 22220006-0000-0000-0000-000000000108
 
 	measure 'Average Discount' = AVERAGE ( FACT_SALES[discount] )
 		formatString: 0.0%
-		displayFolder: "01 Core KPIs"
+		displayFolder: 01 Core KPIs
 		lineageTag: 22220006-0000-0000-0000-000000000109
 
 	measure 'Previous Month Sales' = CALCULATE ( [Total Sales], DATEADD ( DIM_DATE[full_date], -1, MONTH ) )
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		displayFolder: "02 Time Intelligence"
+		displayFolder: 02 Time Intelligence
 		lineageTag: 22220006-0000-0000-0000-000000000110
 
 	measure 'MoM Sales Growth %' =
@@ -56,12 +56,12 @@ table _Measures
 			RETURN
 			    DIVIDE ( [Total Sales] - PrevMonth, PrevMonth )
 		formatString: +0.0%;-0.0%;0.0%
-		displayFolder: "02 Time Intelligence"
+		displayFolder: 02 Time Intelligence
 		lineageTag: 22220006-0000-0000-0000-000000000111
 
 	measure 'Previous Year Sales' = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( DIM_DATE[full_date] ) )
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		displayFolder: "02 Time Intelligence"
+		displayFolder: 02 Time Intelligence
 		lineageTag: 22220006-0000-0000-0000-000000000112
 
 	measure 'YoY Sales Growth %' =
@@ -69,7 +69,7 @@ table _Measures
 			RETURN
 			    DIVIDE ( [Total Sales] - PrevYear, PrevYear )
 		formatString: +0.0%;-0.0%;0.0%
-		displayFolder: "02 Time Intelligence"
+		displayFolder: 02 Time Intelligence
 		lineageTag: 22220006-0000-0000-0000-000000000113
 
 	measure 'Running Total Sales' =
@@ -81,22 +81,22 @@ table _Measures
 			    )
 			)
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		displayFolder: "02 Time Intelligence"
+		displayFolder: 02 Time Intelligence
 		lineageTag: 22220006-0000-0000-0000-000000000114
 
 	measure 'Sales Contribution %' = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALLSELECTED () ), 0 )
 		formatString: 0.00%
-		displayFolder: "03 Contribution & Ranking"
+		displayFolder: 03 Contribution & Ranking
 		lineageTag: 22220006-0000-0000-0000-000000000115
 
 	measure 'Sales by Ship Date' = CALCULATE ( [Total Sales], USERELATIONSHIP ( FACT_SALES[ship_date_key], DIM_DATE[date_key] ) )
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
-		displayFolder: "04 Operations & Customers"
+		displayFolder: 04 Operations & Customers
 		lineageTag: 22220006-0000-0000-0000-000000000116
 
 	measure 'Avg Shipping Days' = AVERAGE ( FACT_SALES[shipping_days] )
 		formatString: 0.0
-		displayFolder: "04 Operations & Customers"
+		displayFolder: 04 Operations & Customers
 		lineageTag: 22220006-0000-0000-0000-000000000117
 
 	measure 'Repeat Customers' =
@@ -107,7 +107,7 @@ table _Measures
 			    )
 			)
 		formatString: #,0
-		displayFolder: "04 Operations & Customers"
+		displayFolder: 04 Operations & Customers
 		lineageTag: 22220006-0000-0000-0000-000000000118
 
 	measure 'Repeat Customer Sales %' =
@@ -123,7 +123,7 @@ table _Measures
 			    0
 			)
 		formatString: 0.00%
-		displayFolder: "04 Operations & Customers"
+		displayFolder: 04 Operations & Customers
 		lineageTag: 22220006-0000-0000-0000-000000000119
 
 	measure 'Product Sales Rank' =
@@ -132,7 +132,7 @@ table _Measures
 			    RANKX ( ALLSELECTED ( DIM_PRODUCT ), [Total Sales], , DESC, DENSE )
 			)
 		formatString: 0
-		displayFolder: "03 Contribution & Ranking"
+		displayFolder: 03 Contribution & Ranking
 		lineageTag: 22220006-0000-0000-0000-000000000120
 
 	measure 'Product Profit Rank' =
@@ -141,7 +141,7 @@ table _Measures
 			    RANKX ( ALLSELECTED ( DIM_PRODUCT ), [Total Profit], , DESC, DENSE )
 			)
 		formatString: 0
-		displayFolder: "03 Contribution & Ranking"
+		displayFolder: 03 Contribution & Ranking
 		lineageTag: 22220006-0000-0000-0000-000000000121
 
 	measure 'Customer Sales Rank' =
@@ -150,7 +150,7 @@ table _Measures
 			    RANKX ( ALLSELECTED ( DIM_CUSTOMER ), [Total Sales], , DESC, DENSE )
 			)
 		formatString: 0
-		displayFolder: "03 Contribution & Ranking"
+		displayFolder: 03 Contribution & Ranking
 		lineageTag: 22220006-0000-0000-0000-000000000122
 
 	column _Hidden

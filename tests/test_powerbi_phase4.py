@@ -102,6 +102,57 @@ class TestPowerBIPhase4(unittest.TestCase):
             self.assertIn(f"measure '{m}' =", measures_tmdl, f"Missing in _Measures.tmdl: {m}")
             self.assertIn(f"{m} =", measures_dax, f"Missing in measures.dax: {m}")
 
+    def test_tmdl_syntax_and_model_references(self) -> None:
+        tmdl_files = sorted(SM_DIR.rglob("*.tmdl"))
+        self.assertGreaterEqual(len(tmdl_files), 10)
+
+        for tmdl_path in tmdl_files:
+            raw_bytes = tmdl_path.read_bytes()
+            self.assertFalse(
+                raw_bytes.startswith(b"\xef\xbb\xbf"),
+                f"UTF-8 BOM is unsupported by Power BI TMDL parser: {tmdl_path}",
+            )
+            text = raw_bytes.decode("utf-8")
+            lines = text.splitlines()
+            for idx, line in enumerate(lines, start=1):
+                # Structural TMDL lines (outside multi-line DAX/M blocks) must not mix leading spaces before tabs
+                self.assertFalse(
+                    line.startswith(" "),
+                    f"Leading space indentation at {tmdl_path.name}:{idx}: {line!r}",
+                )
+                if line.lstrip("\t").startswith("///") and idx < len(lines):
+                    self.assertNotEqual(
+                        lines[idx].strip(),
+                        "",
+                        f"Blank line after /// doc comment at {tmdl_path.name}:{idx}",
+                    )
+
+        # In model.tmdl, `ref table` must be at root level (0 leading whitespace) to avoid
+        # `InvalidLineType: Unexpected line type: ReferenceObject!` in Power BI Desktop.
+        model_text = (SM_DIR / "definition" / "model.tmdl").read_text(encoding="utf-8")
+        indented_refs = re.findall(r"^[ \t]+ref\s+\w+.*$", model_text, flags=re.MULTILINE)
+        self.assertEqual(
+            indented_refs,
+            [],
+            f"ref declarations in model.tmdl must not be indented: {indented_refs}",
+        )
+
+        root_table_refs = re.findall(r"^ref table (\S+)$", model_text, flags=re.MULTILINE)
+        expected_tables = [
+            "FACT_SALES",
+            "DIM_CUSTOMER",
+            "DIM_PRODUCT",
+            "DIM_GEOGRAPHY",
+            "DIM_DATE",
+            "_Measures",
+        ]
+        self.assertEqual(root_table_refs, expected_tables)
+        for tbl in expected_tables:
+            self.assertTrue(
+                (SM_DIR / "definition" / "tables" / f"{tbl}.tmdl").exists(),
+                f"Missing table TMDL file for ref table {tbl}",
+            )
+
     def test_dax_measure_reconciliation_and_slicer_logic(self) -> None:
         fact = pd.read_csv(DATA_DIR / "fact_sales.csv")
         dim_geo = pd.read_csv(DATA_DIR / "dim_geography.csv", dtype={"postal_code": str})

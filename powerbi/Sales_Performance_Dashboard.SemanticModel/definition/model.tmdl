@@ -8,9 +8,9 @@ model Model
 
 	annotation PBI_QueryOrder = ["DataFolderPath","FACT_SALES","DIM_CUSTOMER","DIM_PRODUCT","DIM_GEOGRAPHY","DIM_DATE","_Measures"]
 
-	ref table FACT_SALES
-	ref table DIM_CUSTOMER
-	ref table DIM_PRODUCT
-	ref table DIM_GEOGRAPHY
-	ref table DIM_DATE
-	ref table _Measures
+ref table FACT_SALES
+ref table DIM_CUSTOMER
+ref table DIM_PRODUCT
+ref table DIM_GEOGRAPHY
+ref table DIM_DATE
+ref table _Measures
