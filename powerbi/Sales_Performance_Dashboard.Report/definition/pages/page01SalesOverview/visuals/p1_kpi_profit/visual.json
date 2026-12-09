@@ -3,10 +3,10 @@
   "name": "p1_kpi_profit",
   "position": {
     "x": 331,
-    "y": 130,
+    "y": 124,
     "z": 311,
     "width": 303,
-    "height": 92,
+    "height": 88,
     "tabOrder": 11
   },
   "visual": {
@@ -51,7 +51,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "23D"
                 }
               }
             },

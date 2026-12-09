@@ -5,7 +5,7 @@
     "x": 16,
     "y": 10,
     "z": 100,
-    "width": 1248,
+    "width": 580,
     "height": 44,
     "tabOrder": 0
   },
@@ -23,16 +23,16 @@
                     "value": "Product Analysis   |   ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "15pt",
+                      "fontSize": "14pt",
                       "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "Category Mix, Sub-Category Performance & Top 10 SKU Rankings",
+                    "value": "Category Mix, Discount Erosion & Top 10 SKUs",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
+                      "fontSize": "9.5pt",
                       "color": "#CBD5E1"
                     }
                   }

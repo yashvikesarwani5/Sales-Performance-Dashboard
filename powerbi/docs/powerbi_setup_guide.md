@@ -41,7 +41,7 @@ Power BI Desktop (`PBIDesktop.exe`) is not installed in this environment, so a b
    - **Profit Margin %:** `12.47%`
 
 ### 4. Verify Visuals & Export the Genuine `.pbix` File
-All 5 pages (`Sales Overview`, `Product Analysis`, `Regional Analysis`, `Customer Analysis`, `Order Tooltip`) and 50 PBIR visual definitions (`visual.json`) are already built in [Sales_Performance_Dashboard.Report](file:///c:/Users/yashv/OneDrive/Desktop/Sales-Performance-Dashboard/powerbi/Sales_Performance_Dashboard.Report):
+All 5 pages (`Sales Overview`, `Product Analysis`, `Regional Analysis`, `Customer Analysis`, `Order Tooltip`), 58 PBIR visual definitions (`visual.json`), horizontal `pageNavigator`, and `BookmarkResetFilters` are already built in [Sales_Performance_Dashboard.Report](file:///c:/Users/yashv/OneDrive/Desktop/Sales-Performance-Dashboard/powerbi/Sales_Performance_Dashboard.Report):
 1. Click through all 4 visible pages to verify charts, Top 10 filters, US filled map (ensure **Map and Filled Map visuals** are enabled in **Options → Global → Security**), and synced slicers.
 2. Hover over data points to verify the `Order Tooltip` page renders cleanly.
 3. Click **File → Save as** → **Power BI report files (`*.pbix`)** and save as `powerbi/Sales_Performance_Dashboard.pbix`.

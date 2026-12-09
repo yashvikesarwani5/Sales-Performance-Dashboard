@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p2_sales_subcat",
   "position": {
-    "x": 408,
-    "y": 130,
+    "x": 418,
+    "y": 124,
     "z": 411,
-    "width": 430,
-    "height": 274,
+    "width": 420,
+    "height": 280,
     "tabOrder": 11
   },
   "visual": {
@@ -172,6 +172,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'page05OrderTooltip'"
                 }
               }
             }

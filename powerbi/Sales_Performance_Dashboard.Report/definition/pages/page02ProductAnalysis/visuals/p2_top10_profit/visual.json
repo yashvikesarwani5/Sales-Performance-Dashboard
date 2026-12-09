@@ -5,8 +5,8 @@
     "x": 16,
     "y": 416,
     "z": 413,
-    "width": 520,
-    "height": 288,
+    "width": 390,
+    "height": 290,
     "tabOrder": 13
   },
   "visual": {
@@ -172,6 +172,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'page05OrderTooltip'"
                 }
               }
             }

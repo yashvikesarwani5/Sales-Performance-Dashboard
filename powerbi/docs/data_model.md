@@ -40,6 +40,7 @@ The semantic model in [Sales_Performance_Dashboard.SemanticModel](file:///c:/Use
 - **Proper Calendar Sorting:** `DIM_DATE[month_name]` and `month_short` sort by `month_num` (`Jan`..`Dec`); `day_name` sorts by `day_of_week` (`Mon`..`Sun`).
 - **Drill-Down Hierarchies:**
   - `DIM_PRODUCT`: `Category` → `Sub-Category` → `Product`
+  - `DIM_CUSTOMER`: `Segment` → `Customer`
   - `DIM_GEOGRAPHY`: `Region` → `State` → `City` → `Postal Code`
   - `DIM_DATE`: `Year` → `Quarter` → `Month` → `Date`
 

@@ -5,7 +5,7 @@
     "x": 16,
     "y": 10,
     "z": 100,
-    "width": 1248,
+    "width": 580,
     "height": 44,
     "tabOrder": 0
   },
@@ -23,16 +23,16 @@
                     "value": "Customer Analysis   |   ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "15pt",
+                      "fontSize": "14pt",
                       "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "Customer Retention, Segment Performance & Top Customer Rankings",
+                    "value": "Retention, Segment Mix & Top Customer Rankings",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
+                      "fontSize": "9.5pt",
                       "color": "#CBD5E1"
                     }
                   }

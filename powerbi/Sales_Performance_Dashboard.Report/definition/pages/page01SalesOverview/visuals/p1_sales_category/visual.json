@@ -3,10 +3,10 @@
   "name": "p1_sales_category",
   "position": {
     "x": 16,
-    "y": 474,
+    "y": 470,
     "z": 422,
     "width": 618,
-    "height": 230,
+    "height": 236,
     "tabOrder": 22
   },
   "visual": {
@@ -172,6 +172,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'page05OrderTooltip'"
                 }
               }
             }

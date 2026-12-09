@@ -3,10 +3,10 @@
   "name": "p3_sales_region",
   "position": {
     "x": 16,
-    "y": 130,
+    "y": 124,
     "z": 410,
     "width": 408,
-    "height": 274,
+    "height": 280,
     "tabOrder": 10
   },
   "visual": {
@@ -172,6 +172,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'page05OrderTooltip'"
                 }
               }
             }

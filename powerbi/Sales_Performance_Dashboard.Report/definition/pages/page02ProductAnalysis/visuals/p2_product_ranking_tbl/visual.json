@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p2_product_ranking_tbl",
   "position": {
-    "x": 548,
+    "x": 850,
     "y": 416,
-    "z": 414,
-    "width": 716,
-    "height": 288,
-    "tabOrder": 14
+    "z": 415,
+    "width": 414,
+    "height": 290,
+    "tabOrder": 15
   },
   "visual": {
     "visualType": "tableEx",
@@ -28,34 +28,6 @@
               },
               "queryRef": "DIM_PRODUCT.product_name",
               "nativeQueryRef": "product_name"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DIM_PRODUCT"
-                    }
-                  },
-                  "Property": "category"
-                }
-              },
-              "queryRef": "DIM_PRODUCT.category",
-              "nativeQueryRef": "category"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DIM_PRODUCT"
-                    }
-                  },
-                  "Property": "sub_category"
-                }
-              },
-              "queryRef": "DIM_PRODUCT.sub_category",
-              "nativeQueryRef": "sub_category"
             },
             {
               "field": {
@@ -251,6 +223,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'page05OrderTooltip'"
                 }
               }
             }

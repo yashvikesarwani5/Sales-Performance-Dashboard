@@ -87,7 +87,7 @@ CALCULATE (
     USERELATIONSHIP ( FACT_SALES[ship_date_key], DIM_DATE[date_key] )
 )
 
-Average Shipping Days =
+Avg Shipping Days =
 AVERAGE ( FACT_SALES[shipping_days] )
 
 Repeat Customers =

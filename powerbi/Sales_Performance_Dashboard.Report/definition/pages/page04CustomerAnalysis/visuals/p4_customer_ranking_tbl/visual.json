@@ -3,11 +3,11 @@
   "name": "p4_customer_ranking_tbl",
   "position": {
     "x": 856,
-    "y": 234,
-    "z": 423,
+    "y": 224,
+    "z": 422,
     "width": 408,
-    "height": 470,
-    "tabOrder": 23
+    "height": 482,
+    "tabOrder": 22
   },
   "visual": {
     "visualType": "tableEx",
@@ -211,7 +211,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customer Sales & Profitability Ranking'"
+                  "Value": "'Customer Sales Rank & Profitability'"
                 }
               }
             },
@@ -237,6 +237,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'page05OrderTooltip'"
                 }
               }
             }

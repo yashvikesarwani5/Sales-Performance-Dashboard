@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "p4_sales_segment",
+  "name": "p4_segment_analysis",
   "position": {
     "x": 16,
-    "y": 234,
+    "y": 224,
     "z": 420,
     "width": 408,
-    "height": 228,
+    "height": 482,
     "tabOrder": 20
   },
   "visual": {
@@ -47,6 +47,20 @@
               },
               "queryRef": "_Measures.Total Sales",
               "nativeQueryRef": "Total Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Profit"
+                }
+              },
+              "queryRef": "_Measures.Total Profit",
+              "nativeQueryRef": "Total Profit"
             }
           ]
         }
@@ -146,7 +160,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales by Segment'"
+                  "Value": "'Customer Segment Analysis (Sales & Profit)'"
                 }
               }
             },
@@ -172,6 +186,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'page05OrderTooltip'"
                 }
               }
             }

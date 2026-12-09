@@ -127,5 +127,32 @@ class TestOracleSQLPhase3(unittest.TestCase):
         self.assertEqual(len(payloads["FACT_SALES"]), 9993)
 
 
+    def test_ddl_tables_and_columns_match_views_and_queries(self) -> None:
+        ddl_texts = [
+            (SQL_DIR / "ddl" / "01_create_dimensions.sql").read_text(encoding="utf-8"),
+            (SQL_DIR / "ddl" / "02_create_fact_table.sql").read_text(encoding="utf-8"),
+        ]
+        ddl_tables: dict[str, set[str]] = {}
+        for txt in ddl_texts:
+            for tbl, body in re.findall(r"CREATE TABLE\s+([A-Z0-9_]+)\s*\((.*?)\)\s*;", txt, flags=re.DOTALL):
+                cols = {
+                    line.strip().split()[0].upper()
+                    for line in body.splitlines()
+                    if line.strip() and not line.strip().upper().startswith("CONSTRAINT")
+                }
+                ddl_tables[tbl.upper()] = cols
+
+        self.assertEqual(
+            set(ddl_tables.keys()),
+            {"DIM_CUSTOMER", "DIM_PRODUCT", "DIM_GEOGRAPHY", "DIM_DATE", "FACT_SALES"},
+        )
+
+        all_ddl_cols = set().union(*ddl_tables.values())
+        views_sql = _strip_sql_comments((SQL_DIR / "views" / "01_dashboard_views.sql").read_text(encoding="utf-8"))
+        # Verify every alias.COLUMN reference in views exists in DDL columns
+        for col_ref in re.findall(r"\b[a-z]{1,3}\.([A-Z_][A-Z0-9_]*)\b", views_sql):
+            self.assertIn(col_ref, all_ddl_cols, f"View references unknown column: {col_ref}")
+
+
 if __name__ == "__main__":
     unittest.main()

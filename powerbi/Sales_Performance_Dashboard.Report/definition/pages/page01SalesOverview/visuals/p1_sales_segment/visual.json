@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "p4_profit_segment",
+  "name": "p1_sales_segment",
   "position": {
-    "x": 16,
-    "y": 474,
-    "z": 421,
-    "width": 408,
-    "height": 230,
-    "tabOrder": 21
+    "x": 646,
+    "y": 470,
+    "z": 423,
+    "width": 618,
+    "height": 236,
+    "tabOrder": 23
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,11 +42,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Total Profit"
+                  "Property": "Total Sales"
                 }
               },
-              "queryRef": "_Measures.Total Profit",
-              "nativeQueryRef": "Total Profit"
+              "queryRef": "_Measures.Total Sales",
+              "nativeQueryRef": "Total Sales"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Total Profit"
+                "Property": "Total Sales"
               }
             },
             "direction": "Descending"
@@ -146,7 +146,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customer Profitability by Segment'"
+                  "Value": "'Sales by Segment'"
                 }
               }
             },
@@ -172,6 +172,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'page05OrderTooltip'"
                 }
               }
             }

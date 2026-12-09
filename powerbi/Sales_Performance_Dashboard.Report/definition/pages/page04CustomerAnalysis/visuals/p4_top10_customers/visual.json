@@ -3,11 +3,11 @@
   "name": "p4_top10_customers",
   "position": {
     "x": 436,
-    "y": 234,
-    "z": 422,
+    "y": 224,
+    "z": 421,
     "width": 408,
-    "height": 470,
-    "tabOrder": 22
+    "height": 482,
+    "tabOrder": 21
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -172,6 +172,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'page05OrderTooltip'"
                 }
               }
             }

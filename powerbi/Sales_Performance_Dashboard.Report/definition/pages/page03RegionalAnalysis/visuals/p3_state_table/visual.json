@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p3_state_table",
   "position": {
-    "x": 646,
+    "x": 608,
     "y": 416,
     "z": 414,
-    "width": 618,
-    "height": 288,
+    "width": 656,
+    "height": 290,
     "tabOrder": 14
   },
   "visual": {
@@ -197,7 +197,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'State-Wise Sales & Profit Performance'"
+                  "Value": "'State-Level Sales & Profit Performance'"
                 }
               }
             },
@@ -223,6 +223,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'page05OrderTooltip'"
                 }
               }
             }

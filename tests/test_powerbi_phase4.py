@@ -35,6 +35,8 @@ class TestPowerBIPhase4(unittest.TestCase):
             RPT_DIR / "definition" / "version.json",
             RPT_DIR / "definition" / "report.json",
             RPT_DIR / "definition" / "pages" / "pages.json",
+            RPT_DIR / "definition" / "bookmarks" / "bookmarks.json",
+            RPT_DIR / "definition" / "bookmarks" / "BookmarkResetFilters.bookmark.json",
             RPT_DIR / "StaticResources" / "RegisteredResources" / "sales_theme.json",
         ]
         json_files.extend((RPT_DIR / "definition" / "pages").glob("*/page.json"))
@@ -95,7 +97,7 @@ class TestPowerBIPhase4(unittest.TestCase):
             "Product Profit Rank",
             "Customer Sales Rank",
             "Sales by Ship Date",
-            "Average Shipping Days",
+            "Avg Shipping Days",
             "Repeat Customers",
             "Repeat Customer Sales %",
         ]
@@ -302,7 +304,11 @@ class TestPowerBIPhase4(unittest.TestCase):
                 self.assertEqual(page_obj.get("visibility"), "HiddenInViewMode")
                 self.assertEqual(page_obj.get("pageBinding", {}).get("type"), "Tooltip")
 
-        self.assertEqual(total_visuals, 50)
+        self.assertEqual(total_visuals, 58)
+
+        # Verify Customer Hierarchy exists in DIM_CUSTOMER.tmdl
+        cust_tmdl = (SM_DIR / "definition" / "tables" / "DIM_CUSTOMER.tmdl").read_text(encoding="utf-8")
+        self.assertIn("hierarchy 'Customer Hierarchy'", cust_tmdl)
 
 
 if __name__ == "__main__":

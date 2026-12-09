@@ -135,11 +135,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Average Shipping Days"
+                  "Property": "Avg Shipping Days"
                 }
               },
-              "queryRef": "_Measures.Average Shipping Days",
-              "nativeQueryRef": "Average Shipping Days"
+              "queryRef": "_Measures.Avg Shipping Days",
+              "nativeQueryRef": "Avg Shipping Days"
             }
           ]
         }

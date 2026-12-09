@@ -27,6 +27,17 @@ table DIM_CUSTOMER
 		summarizeBy: none
 		sourceColumn: segment
 
+	hierarchy 'Customer Hierarchy'
+		lineageTag: 22220001-0000-0000-0000-000000000010
+
+		level Segment
+			lineageTag: 22220001-0000-0000-0000-000000000011
+			column: segment
+
+		level Customer
+			lineageTag: 22220001-0000-0000-0000-000000000012
+			column: customer_name
+
 	partition DIM_CUSTOMER = m
 		mode: import
 		source =
