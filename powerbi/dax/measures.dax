@@ -91,25 +91,30 @@ Avg Shipping Days =
 AVERAGE ( FACT_SALES[shipping_days] )
 
 Repeat Customers =
-COUNTROWS (
-    FILTER (
-        VALUES ( DIM_CUSTOMER[customer_key] ),
-        [Total Orders] > 1
-    )
-)
-
-Repeat Customer Sales % =
-DIVIDE (
-    CALCULATE (
-        [Total Sales],
+VAR _RepeatCount =
+    COUNTROWS (
         FILTER (
             VALUES ( DIM_CUSTOMER[customer_key] ),
             [Total Orders] > 1
         )
-    ),
-    [Total Sales],
-    0
-)
+    )
+RETURN
+    IF ( [Total Customers] > 0, COALESCE ( _RepeatCount, 0 ) )
+
+Repeat Customer Sales % =
+VAR _RepeatSales =
+    COALESCE (
+        CALCULATE (
+            [Total Sales],
+            FILTER (
+                VALUES ( DIM_CUSTOMER[customer_key] ),
+                [Total Orders] > 1
+            )
+        ),
+        0
+    )
+RETURN
+    IF ( [Total Sales] > 0, DIVIDE ( _RepeatSales, [Total Sales], 0 ) )
 
 Product Sales Rank =
 IF (

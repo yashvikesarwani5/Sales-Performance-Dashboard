@@ -100,28 +100,33 @@ table _Measures
 		lineageTag: 22220006-0000-0000-0000-000000000117
 
 	measure 'Repeat Customers' =
-			COUNTROWS (
-			    FILTER (
-			        VALUES ( DIM_CUSTOMER[customer_key] ),
-			        [Total Orders] > 1
-			    )
-			)
+			VAR _RepeatCount =
+				COUNTROWS (
+					FILTER (
+						VALUES ( DIM_CUSTOMER[customer_key] ),
+						[Total Orders] > 1
+					)
+				)
+			RETURN
+				IF ( [Total Customers] > 0, COALESCE ( _RepeatCount, 0 ) )
 		formatString: #,0
 		displayFolder: 04 Operations & Customers
 		lineageTag: 22220006-0000-0000-0000-000000000118
 
 	measure 'Repeat Customer Sales %' =
-			DIVIDE (
-			    CALCULATE (
-			        [Total Sales],
-			        FILTER (
-			            VALUES ( DIM_CUSTOMER[customer_key] ),
-			            [Total Orders] > 1
-			        )
-			    ),
-			    [Total Sales],
-			    0
-			)
+			VAR _RepeatSales =
+				COALESCE (
+					CALCULATE (
+						[Total Sales],
+						FILTER (
+							VALUES ( DIM_CUSTOMER[customer_key] ),
+							[Total Orders] > 1
+						)
+					),
+					0
+				)
+			RETURN
+				IF ( [Total Sales] > 0, DIVIDE ( _RepeatSales, [Total Sales], 0 ) )
 		formatString: 0.00%
 		displayFolder: 04 Operations & Customers
 		lineageTag: 22220006-0000-0000-0000-000000000119

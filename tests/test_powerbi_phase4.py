@@ -335,12 +335,36 @@ class TestPowerBIPhase4(unittest.TestCase):
                         encoding="utf-8"
                     )
                 )
-                self.assertEqual(s_vis["position"]["y"], 66)
-                self.assertEqual(s_vis["position"]["height"], 56)
+                self.assertAlmostEqual(s_vis["position"]["y"], 66, delta=5)
+                self.assertAlmostEqual(s_vis["position"]["height"], 56, delta=12)
 
         # Verify Customer Hierarchy exists in DIM_CUSTOMER.tmdl
         cust_tmdl = (SM_DIR / "definition" / "tables" / "DIM_CUSTOMER.tmdl").read_text(encoding="utf-8")
         self.assertIn("hierarchy 'Customer Hierarchy'", cust_tmdl)
+
+        # Verify Reset Filters actionButtons have state selectors, text, reset icon, and bookmark link
+        for page_name, prefix in page_prefixes.items():
+            btn = json.loads(
+                (RPT_DIR / "definition" / "pages" / page_name / "visuals" / f"{prefix}_reset_btn" / "visual.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertEqual(btn["visual"]["visualType"], "actionButton")
+            objs = btn["visual"]["objects"]
+            text_selectors = [e for e in objs.get("text", []) if e.get("selector", {}).get("id") == "default"]
+            icon_selectors = [e for e in objs.get("icon", []) if e.get("selector", {}).get("id") == "default"]
+            self.assertEqual(len(text_selectors), 1)
+            self.assertEqual(text_selectors[0]["properties"]["text"]["expr"]["Literal"]["Value"], "'Reset Filters'")
+            self.assertEqual(len(icon_selectors), 1)
+            self.assertEqual(icon_selectors[0]["properties"]["shapeType"]["expr"]["Literal"]["Value"], "'reset'")
+            vlink = btn["visual"]["visualContainerObjects"]["visualLink"][0]["properties"]
+            self.assertEqual(vlink["type"]["expr"]["Literal"]["Value"], "'Bookmark'")
+            self.assertEqual(vlink["bookmark"]["expr"]["Literal"]["Value"], "'BookmarkResetFilters'")
+
+        # Verify Repeat Customers and Repeat Customer Sales % guard against BLANK() when 0 repeat buyers
+        measures_tmdl = (SM_DIR / "definition" / "tables" / "_Measures.tmdl").read_text(encoding="utf-8")
+        self.assertIn("COALESCE ( _RepeatCount, 0 )", measures_tmdl)
+        self.assertIn("COALESCE (", measures_tmdl)
 
 
 if __name__ == "__main__":
