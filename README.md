@@ -18,8 +18,10 @@ Sales-Performance-Dashboard/
 │   └── processed/           # Cleaned, validated tables (fact & dimensions) ready for SQL & Power BI
 ├── docs/                    # Data dictionary, KPI definitions, ER & architecture documentation
 ├── notebooks/               # Exploratory Data Analysis (EDA) & data profiling notebooks
-├── powerbi/                 # Power BI (.pbix / .pbit) files and dashboard assets
-│   └── docs/                # DAX measure catalog, data model notes, and visual specs
+├── powerbi/                 # Power BI Project (.pbip), TMDL model, DAX measures, and theme
+│   ├── dax/                 # Standalone DAX measure catalog (measures.dax)
+│   ├── theme/               # Executive Navy/Teal Power BI theme JSON
+│   └── docs/                # Data model, dashboard design specs, and setup guide
 ├── sql/
 │   ├── ddl/                 # Oracle SQL star schema DDL, constraints, and indexes
 │   ├── loading/             # SQL*Loader .ctl files, python-oracledb loader, and instructions
@@ -60,3 +62,12 @@ No credentials are hardcoded; configure Oracle access via environment variables 
    - `sql/views/01_dashboard_views.sql`
    - `sql/validation/01_validate_database.sql`
 4. **Full Guide:** See [Oracle Setup Guide](sql/documentation/oracle_setup_guide.md) and [Schema Documentation](sql/documentation/schema_documentation.md).
+
+## Power BI Dashboard Quick Setup (Phase 4)
+
+The repository includes a complete **Power BI Project (`.pbip`)** in `powerbi/Sales_Performance_Dashboard.pbip` using TMDL semantic modeling, 22 DAX measures (`powerbi/dax/measures.dax`), and a custom corporate theme (`powerbi/theme/sales_theme.json`):
+
+1. Open `powerbi/Sales_Performance_Dashboard.pbip` in **Power BI Desktop** (with `.pbip`, TMDL, and PBIR preview features enabled).
+2. Click **Refresh** to load the cleaned CSVs from `data/processed/` (or switch `DataFolderPath` / Oracle source per `powerbi/docs/data_model.md`).
+3. Verify baseline KPIs (`$2,296,919.49` Sales, `$286,409.08` Profit, `37,871` Quantity, `5,009` Orders) and place/finalize visuals per `powerbi/docs/dashboard_documentation.md`.
+4. Use **File → Save as** to export `powerbi/Sales_Performance_Dashboard.pbix` (see [Power BI Setup Guide](powerbi/docs/powerbi_setup_guide.md)).

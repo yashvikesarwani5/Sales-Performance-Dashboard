@@ -1,0 +1,171 @@
+table FACT_SALES
+	lineageTag: 22220005-0000-0000-0000-000000000001
+
+	column sales_line_key
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 22220005-0000-0000-0000-000000000002
+		summarizeBy: none
+		sourceColumn: sales_line_key
+
+	column row_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22220005-0000-0000-0000-000000000003
+		summarizeBy: none
+		sourceColumn: row_id
+
+	column order_id
+		dataType: string
+		lineageTag: 22220005-0000-0000-0000-000000000004
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22220005-0000-0000-0000-000000000005
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column ship_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22220005-0000-0000-0000-000000000006
+		summarizeBy: none
+		sourceColumn: ship_date_key
+
+	column ship_mode
+		dataType: string
+		lineageTag: 22220005-0000-0000-0000-000000000007
+		summarizeBy: none
+		sourceColumn: ship_mode
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22220005-0000-0000-0000-000000000008
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22220005-0000-0000-0000-000000000009
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column geography_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22220005-0000-0000-0000-000000000010
+		summarizeBy: none
+		sourceColumn: geography_key
+
+	column sales
+		dataType: double
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 22220005-0000-0000-0000-000000000011
+		summarizeBy: sum
+		sourceColumn: sales
+
+	column quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 22220005-0000-0000-0000-000000000012
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column discount
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 22220005-0000-0000-0000-000000000013
+		summarizeBy: average
+		sourceColumn: discount
+
+	column profit
+		dataType: double
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 22220005-0000-0000-0000-000000000014
+		summarizeBy: sum
+		sourceColumn: profit
+
+	column cost_amount
+		dataType: double
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 22220005-0000-0000-0000-000000000015
+		summarizeBy: sum
+		sourceColumn: cost_amount
+
+	column gross_sales
+		dataType: double
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 22220005-0000-0000-0000-000000000016
+		summarizeBy: sum
+		sourceColumn: gross_sales
+
+	column discount_amount
+		dataType: double
+		isHidden
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 22220005-0000-0000-0000-000000000017
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+	column profit_margin
+		dataType: double
+		isHidden
+		formatString: 0.00%
+		lineageTag: 22220005-0000-0000-0000-000000000018
+		summarizeBy: average
+		sourceColumn: profit_margin
+
+	column shipping_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 22220005-0000-0000-0000-000000000019
+		summarizeBy: average
+		sourceColumn: shipping_days
+
+	partition FACT_SALES = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\fact_sales.csv"), [Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {
+					{"sales_line_key", Int64.Type},
+					{"row_id", Int64.Type},
+					{"order_id", type text},
+					{"order_date_key", Int64.Type},
+					{"ship_date_key", Int64.Type},
+					{"ship_mode", type text},
+					{"customer_key", Int64.Type},
+					{"product_key", Int64.Type},
+					{"geography_key", Int64.Type},
+					{"sales", type number},
+					{"quantity", Int64.Type},
+					{"discount", type number},
+					{"profit", type number},
+					{"cost_amount", type number},
+					{"gross_sales", type number},
+					{"discount_amount", type number},
+					{"profit_margin", type number},
+					{"shipping_days", Int64.Type}
+				})
+			in
+				TypedTable

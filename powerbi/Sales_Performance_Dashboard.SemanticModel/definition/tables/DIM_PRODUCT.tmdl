@@ -1,0 +1,65 @@
+table DIM_PRODUCT
+	lineageTag: 22220002-0000-0000-0000-000000000001
+
+	column product_key
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 22220002-0000-0000-0000-000000000002
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column product_id
+		dataType: string
+		lineageTag: 22220002-0000-0000-0000-000000000003
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column category
+		dataType: string
+		lineageTag: 22220002-0000-0000-0000-000000000004
+		summarizeBy: none
+		sourceColumn: category
+
+	column sub_category
+		dataType: string
+		lineageTag: 22220002-0000-0000-0000-000000000005
+		summarizeBy: none
+		sourceColumn: sub_category
+
+	column product_name
+		dataType: string
+		lineageTag: 22220002-0000-0000-0000-000000000006
+		summarizeBy: none
+		sourceColumn: product_name
+
+	hierarchy 'Product Hierarchy'
+		lineageTag: 22220002-0000-0000-0000-000000000010
+
+		level Category
+			lineageTag: 22220002-0000-0000-0000-000000000011
+			column: category
+
+		level 'Sub-Category'
+			lineageTag: 22220002-0000-0000-0000-000000000012
+			column: sub_category
+
+		level Product
+			lineageTag: 22220002-0000-0000-0000-000000000013
+			column: product_name
+
+	partition DIM_PRODUCT = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\dim_product.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {
+					{"product_key", Int64.Type},
+					{"product_id", type text},
+					{"category", type text},
+					{"sub_category", type text},
+					{"product_name", type text}
+				})
+			in
+				TypedTable

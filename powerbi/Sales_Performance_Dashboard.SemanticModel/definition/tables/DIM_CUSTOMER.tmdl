@@ -1,0 +1,43 @@
+table DIM_CUSTOMER
+	lineageTag: 22220001-0000-0000-0000-000000000001
+
+	column customer_key
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 22220001-0000-0000-0000-000000000002
+		summarizeBy: none
+		sourceColumn: customer_key
+
+	column customer_id
+		dataType: string
+		lineageTag: 22220001-0000-0000-0000-000000000003
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_name
+		dataType: string
+		lineageTag: 22220001-0000-0000-0000-000000000004
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column segment
+		dataType: string
+		lineageTag: 22220001-0000-0000-0000-000000000005
+		summarizeBy: none
+		sourceColumn: segment
+
+	partition DIM_CUSTOMER = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\dim_customer.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {
+					{"customer_key", Int64.Type},
+					{"customer_id", type text},
+					{"customer_name", type text},
+					{"segment", type text}
+				})
+			in
+				TypedTable
