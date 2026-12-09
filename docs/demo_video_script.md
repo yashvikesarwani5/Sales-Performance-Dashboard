@@ -55,7 +55,7 @@ Capture clean `1920x1080` PNG screenshots into `powerbi/screenshots/` and embed 
 
 - [ ] `01_sales_overview.png` — Page 1 (`Sales Overview`) with no slicers selected showing exact KPIs (`$2.30M` Sales, `$286.41K` Profit, `5,009` Orders, `$458.56` AOV, `12.47%` Margin)
 - [ ] `02_product_analysis.png` — Page 2 (`Product Analysis`) showing Top 10 Sales, Top 10 Profit, Bottom 10 Loss-Making Products, and Category/Sub-Category Matrix
-- [ ] `03_regional_analysis.png` — Page 3 (`Regional Analysis`) showing US State map, Region comparison, and Regional Contribution %
+- [ ] `03_regional_analysis.png` — Page 3 (`Regional Analysis`) showing Regional Sales/Profitability, Top 10 States by Sales & Profit, and State-Level Performance table
 - [ ] `04_customer_analysis.png` — Page 4 (`Customer Analysis`) showing Segment breakdown, Customer ranking table, and Repeat customer KPIs
 - [ ] `05_data_model_view.png` — Power BI Model View showing `FACT_SALES` star schema (4 active solid lines + 1 inactive dashed `ship_date_key` line)
 - [ ] `06_slicer_interaction.png` — Optional GIF or screenshot showing `Region = West` + `Category = Technology` cross-filtering live KPIs

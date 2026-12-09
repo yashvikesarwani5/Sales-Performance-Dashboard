@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p4_customer_ranking_tbl",
   "position": {
     "x": 856,
-    "y": 224,
+    "y": 232,
     "z": 422,
+    "height": 474,
     "width": 408,
-    "height": 482,
     "tabOrder": 22
   },
   "visual": {
@@ -131,8 +131,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "visualContainerObjects": {
@@ -211,7 +210,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customer Sales Rank & Profitability'"
+                  "Value": "'Customer Ranking & Profitability'"
                 }
               }
             },
@@ -229,7 +228,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11.5D"
                 }
               }
             },
@@ -264,6 +263,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'page05OrderTooltip'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }

@@ -5,8 +5,8 @@
     "x": 16,
     "y": 10,
     "z": 100,
-    "width": 580,
-    "height": 44,
+    "width": 472,
+    "height": 48,
     "tabOrder": 0
   },
   "visual": {
@@ -20,19 +20,19 @@
                 "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
-                    "value": "Sales Performance Dashboard   |   ",
+                    "value": "Sales Overview  |  ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14pt",
+                      "fontSize": "13pt",
                       "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "Executive Overview (2014\u20132017)",
+                    "value": "2014\u20132017 Executive Summary",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "9pt",
                       "color": "#CBD5E1"
                     }
                   }

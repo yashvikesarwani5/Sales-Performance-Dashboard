@@ -3,8 +3,8 @@ table FACT_SALES
 
 	column sales_line_key
 		dataType: int64
-		isKey
 		isHidden
+		isKey
 		formatString: 0
 		lineageTag: 22220005-0000-0000-0000-000000000002
 		summarizeBy: none
@@ -144,28 +144,29 @@ table FACT_SALES
 	partition FACT_SALES = m
 		mode: import
 		source =
-			let
-				Source = Csv.Document(File.Contents(DataFolderPath & "\fact_sales.csv"), [Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {
-					{"sales_line_key", Int64.Type},
-					{"row_id", Int64.Type},
-					{"order_id", type text},
-					{"order_date_key", Int64.Type},
-					{"ship_date_key", Int64.Type},
-					{"ship_mode", type text},
-					{"customer_key", Int64.Type},
-					{"product_key", Int64.Type},
-					{"geography_key", Int64.Type},
-					{"sales", type number},
-					{"quantity", Int64.Type},
-					{"discount", type number},
-					{"profit", type number},
-					{"cost_amount", type number},
-					{"gross_sales", type number},
-					{"discount_amount", type number},
-					{"profit_margin", type number},
-					{"shipping_days", Int64.Type}
-				})
-			in
-				TypedTable
+				let
+					Source = Csv.Document(File.Contents(DataFolderPath & "\fact_sales.csv"), [Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					TypedTable = Table.TransformColumnTypes(PromotedHeaders, {
+						{"sales_line_key", Int64.Type},
+						{"row_id", Int64.Type},
+						{"order_id", type text},
+						{"order_date_key", Int64.Type},
+						{"ship_date_key", Int64.Type},
+						{"ship_mode", type text},
+						{"customer_key", Int64.Type},
+						{"product_key", Int64.Type},
+						{"geography_key", Int64.Type},
+						{"sales", type number},
+						{"quantity", Int64.Type},
+						{"discount", type number},
+						{"profit", type number},
+						{"cost_amount", type number},
+						{"gross_sales", type number},
+						{"discount_amount", type number},
+						{"profit_margin", type number},
+						{"shipping_days", Int64.Type}
+					})
+				in
+					TypedTable
+

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p3_slicerShipMode",
   "position": {
     "x": 1028,
-    "y": 62,
+    "y": 66,
     "z": 207,
+    "height": 56,
     "width": 236,
-    "height": 52,
     "tabOrder": 7
   },
   "visual": {
@@ -33,11 +33,6 @@
           ]
         }
       }
-    },
-    "syncGroup": {
-      "groupName": "ShipModeSync",
-      "fieldChanges": true,
-      "filterChanges": true
     },
     "objects": {
       "data": [
@@ -91,8 +86,55 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "9.5D"
                 }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "f",
+                    "Entity": "FACT_SALES",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "f"
+                                }
+                              },
+                              "Property": "ship_mode"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'Same Day'"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                ]
               }
             }
           }
@@ -162,6 +204,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "ShipModeSync",
+      "fieldChanges": true,
+      "filterChanges": true
     }
   }
 }

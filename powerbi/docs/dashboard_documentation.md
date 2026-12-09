@@ -67,9 +67,9 @@
 ### Page 3: `Regional Analysis` (13 Visuals Implemented in PBIR)
 - **Top Navigation Bar + 5 Synced Slicers**
 - `Sales by Region` (`clusteredColumnChart`)
-- `Regional Profitability (Profit & Margin %)` (`lineClusteredColumnComboChart`)
+- `Regional Profit & Margin %` (`lineClusteredColumnComboChart`)
 - `Top 10 States by Profit` (`clusteredBarChart` with `TopN = 10` `filterConfig`)
-- `Sales by State (United States)` (`filledMap` — `Location: DIM_GEOGRAPHY[state]`, `Values: [Total Sales]`)
+- `Top 10 States by Sales` (`clusteredBarChart` with `TopN = 10` `filterConfig`; replaces `filledMap` to ensure compatibility even when Power BI Map/Filled Map security settings are disabled)
 - `State-Level Sales & Profit Performance` (`tableEx` — `region`, `state`, `Total Sales`, `Total Profit`, `Profit Margin %`, `Sales Contribution %`)
 
 ### Page 4: `Customer Analysis` (14 Visuals Implemented in PBIR)

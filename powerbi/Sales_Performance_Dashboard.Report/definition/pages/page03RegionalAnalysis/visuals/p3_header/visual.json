@@ -5,8 +5,8 @@
     "x": 16,
     "y": 10,
     "z": 100,
-    "width": 580,
-    "height": 44,
+    "width": 472,
+    "height": 48,
     "tabOrder": 0
   },
   "visual": {
@@ -20,19 +20,19 @@
                 "horizontalTextAlignment": "left",
                 "textRuns": [
                   {
-                    "value": "Regional Analysis   |   ",
+                    "value": "Regional Analysis  |  ",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14pt",
+                      "fontSize": "13pt",
                       "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "US Regions, Profitability & State-Level Performance",
+                    "value": "Regions & State Performance",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9.5pt",
+                      "fontSize": "9pt",
                       "color": "#CBD5E1"
                     }
                   }

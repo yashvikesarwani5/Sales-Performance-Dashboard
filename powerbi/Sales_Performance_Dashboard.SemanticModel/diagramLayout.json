@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.337937884045,
+            "y": 348.1869876391612
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "22220006-0000-0000-0000-000000000001",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.337937884045,
+            "y": 531.2042570686724
+          },
+          "nodeIndex": "DIM_CUSTOMER",
+          "nodeLineageTag": "22220001-0000-0000-0000-000000000001",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 91.786846148813083
+          },
+          "nodeIndex": "DIM_DATE",
+          "nodeLineageTag": "22220004-0000-0000-0000-000000000001",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 563.83497546541571,
+            "y": -50
+          },
+          "nodeIndex": "DIM_GEOGRAPHY",
+          "nodeLineageTag": "22220003-0000-0000-0000-000000000001",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 80.898266459016213,
+            "y": 650.3739752783224
+          },
+          "nodeIndex": "DIM_PRODUCT",
+          "nodeLineageTag": "22220002-0000-0000-0000-000000000001",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.15470874162679,
+            "y": 300.19326783513259
+          },
+          "nodeIndex": "FACT_SALES",
+          "nodeLineageTag": "22220005-0000-0000-0000-000000000001",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

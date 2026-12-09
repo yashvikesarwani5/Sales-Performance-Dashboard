@@ -306,6 +306,38 @@ class TestPowerBIPhase4(unittest.TestCase):
 
         self.assertEqual(total_visuals, 58)
 
+        # Verify no filledMap visual remains (avoids FilledMapVisualNotEnabled) and p3_sales_state_top10 exists
+        self.assertFalse((RPT_DIR / "definition" / "pages" / "page03RegionalAnalysis" / "visuals" / "p3_state_map").exists())
+        p3_state_sales = json.loads(
+            (
+                RPT_DIR
+                / "definition"
+                / "pages"
+                / "page03RegionalAnalysis"
+                / "visuals"
+                / "p3_sales_state_top10"
+                / "visual.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.assertEqual(p3_state_sales["visual"]["visualType"], "clusteredBarChart")
+
+        # Verify uniform slicer sizing across all 4 main pages
+        page_prefixes = {
+            "page01SalesOverview": "p1",
+            "page02ProductAnalysis": "p2",
+            "page03RegionalAnalysis": "p3",
+            "page04CustomerAnalysis": "p4",
+        }
+        for page_name, prefix in page_prefixes.items():
+            for s_name in ["slicerOrderDate", "slicerRegion", "slicerCategory", "slicerSegment", "slicerShipMode"]:
+                s_vis = json.loads(
+                    (RPT_DIR / "definition" / "pages" / page_name / "visuals" / f"{prefix}_{s_name}" / "visual.json").read_text(
+                        encoding="utf-8"
+                    )
+                )
+                self.assertEqual(s_vis["position"]["y"], 66)
+                self.assertEqual(s_vis["position"]["height"], 56)
+
         # Verify Customer Hierarchy exists in DIM_CUSTOMER.tmdl
         cust_tmdl = (SM_DIR / "definition" / "tables" / "DIM_CUSTOMER.tmdl").read_text(encoding="utf-8")
         self.assertIn("hierarchy 'Customer Hierarchy'", cust_tmdl)

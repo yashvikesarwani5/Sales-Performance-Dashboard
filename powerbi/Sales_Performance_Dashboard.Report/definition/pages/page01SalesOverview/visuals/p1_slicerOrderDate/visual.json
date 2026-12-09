@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p1_slicerOrderDate",
   "position": {
     "x": 16,
-    "y": 62,
+    "y": 66,
     "z": 203,
+    "height": 56,
     "width": 280,
-    "height": 52,
     "tabOrder": 3
   },
   "visual": {
@@ -33,11 +33,6 @@
           ]
         }
       }
-    },
-    "syncGroup": {
-      "groupName": "OrderDateSync",
-      "fieldChanges": true,
-      "filterChanges": true
     },
     "objects": {
       "data": [
@@ -91,7 +86,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "9.5D"
                 }
               }
             }
@@ -162,6 +157,29 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "OrderDateSync",
+      "fieldChanges": true,
+      "filterChanges": true
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fd15086f5c7a0c5cb720",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_DATE"
+              }
+            },
+            "Property": "full_date"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }
