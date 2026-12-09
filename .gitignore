@@ -30,11 +30,11 @@ tnsnames.ora
 wallet*/
 .env
 
-# Power BI temporary / backup files
+# Power BI temporary / local cache files
 *.pbix.bak
 ~$*.pbix
 ~$*.pbit
-powerbi/.pbi/
+**/.pbi/
 
 # OS & Editor
 .DS_Store
