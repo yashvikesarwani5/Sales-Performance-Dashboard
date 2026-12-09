@@ -343,6 +343,34 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "5151dc11aea8f354989a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_GEOGRAPHY"
+              }
+            },
+            "Property": "state"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6f934ba0c6d0d5ec886c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Profit"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

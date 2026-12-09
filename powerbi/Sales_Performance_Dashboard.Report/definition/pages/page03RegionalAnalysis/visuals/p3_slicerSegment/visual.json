@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p3_slicerSegment",
   "position": {
-    "x": 788,
-    "y": 66,
+    "x": 787.652724501248,
+    "y": 65.8664299234493,
     "z": 206,
-    "height": 56,
-    "width": 228,
+    "height": 65.8664299234493,
+    "width": 240.13802576257561,
     "tabOrder": 6
   },
   "visual": {
@@ -210,5 +210,23 @@
       "fieldChanges": true,
       "filterChanges": true
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "767c93c64637b41f7045",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_CUSTOMER"
+              }
+            },
+            "Property": "segment"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p3_slicerShipMode",
   "position": {
-    "x": 1028,
-    "y": 66,
+    "x": 1027.7907502638236,
+    "y": 65.8664299234493,
     "z": 207,
-    "height": 56,
-    "width": 236,
+    "height": 65.8664299234493,
+    "width": 236.02137389236003,
     "tabOrder": 7
   },
   "visual": {
@@ -210,5 +210,23 @@
       "fieldChanges": true,
       "filterChanges": true
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d217a292d8ce36d06bc9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FACT_SALES"
+              }
+            },
+            "Property": "ship_mode"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

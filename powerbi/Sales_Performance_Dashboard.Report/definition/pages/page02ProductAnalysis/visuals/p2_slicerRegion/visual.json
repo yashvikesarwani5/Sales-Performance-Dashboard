@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p2_slicerRegion",
   "position": {
-    "x": 308,
-    "y": 66,
+    "x": 307.37667297609676,
+    "y": 65.8664299234493,
     "z": 204,
-    "height": 56,
-    "width": 228,
+    "height": 65.8664299234493,
+    "width": 227.78807015192885,
     "tabOrder": 4
   },
   "visual": {
@@ -210,5 +210,23 @@
       "fieldChanges": true,
       "filterChanges": true
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "94390406a4a1b196c82e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_GEOGRAPHY"
+              }
+            },
+            "Property": "region"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }
