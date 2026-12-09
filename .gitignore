@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data files (keep raw/processed CSVs out of Git if large, or track selectively)
+data/raw/*.csv
+data/raw/*.xlsx
+data/raw/*.zip
+data/processed/*.csv
+data/processed/*.parquet
+
+# Keep folder structure tracked
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Oracle SQL & Database artifacts
+*.log
+*.bad
+*.dsc
+*.ctl.bak
+tnsnames.ora
+wallet*/
+.env
+
+# Power BI temporary / backup files
+*.pbix.bak
+~$*.pbix
+~$*.pbit
+powerbi/.pbi/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
