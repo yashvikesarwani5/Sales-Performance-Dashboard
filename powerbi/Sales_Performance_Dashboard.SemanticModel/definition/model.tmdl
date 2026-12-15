@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolderPath","FACT_SALES","DIM_CUSTOMER","DIM_PRODUCT","DIM_GEOGRAPHY","DIM_DATE","_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table FACT_SALES
+ref table DIM_CUSTOMER
+ref table DIM_PRODUCT
+ref table DIM_GEOGRAPHY
+ref table DIM_DATE
+ref table _Measures
+

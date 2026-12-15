@@ -1,0 +1,79 @@
+{
+  "raw_summary": {
+    "row_count": 7084,
+    "total_sales": 77519271.09,
+    "total_cost": 52141547.82,
+    "total_profit": 25377723.27,
+    "total_quantity": 21312
+  },
+  "raw_nulls": {
+    "Delivery_Date": 106,
+    "Age": 142,
+    "Income": 253,
+    "Discount": 71,
+    "Customer_Rating": 428,
+    "Satisfaction_Level": 179
+  },
+  "raw_exact_duplicates": 61,
+  "removed_duplicates_summary": {
+    "row_count": 84,
+    "total_sales": 788081.82,
+    "total_cost": 538241.21,
+    "total_profit": 249840.61,
+    "total_quantity": 244
+  },
+  "near_duplicates_removed": 23,
+  "cleaned_summary": {
+    "row_count": 7000,
+    "total_sales": 76731189.27,
+    "total_cost": 51603306.61,
+    "total_profit": 25127882.66,
+    "total_quantity": 21068
+  },
+  "gender_standardized_rows": 267,
+  "region_standardized_rows": 159,
+  "non_iso_order_dates_parsed": 483,
+  "non_iso_delivery_dates_parsed": 469,
+  "missing_delivery_dates_imputed": 105,
+  "inverted_delivery_dates_repaired": 15,
+  "delivery_mode_median_days": {
+    "Express": 6,
+    "Same-Day": 6,
+    "Standard": 6
+  },
+  "missing_discounts_recovered": 70,
+  "invalid_discounts_recovered": 6,
+  "missing_ages_repaired": 140,
+  "outlier_ages_repaired": 6,
+  "missing_incomes_repaired": 245,
+  "outlier_incomes_repaired": 9,
+  "missing_ratings_imputed": 420,
+  "missing_satisfaction_imputed": 175,
+  "order_date_min": "2023-01-01",
+  "order_date_max": "2024-12-31",
+  "delivery_date_min": "2023-01-02",
+  "delivery_date_max": "2025-01-13",
+  "unique_transactions": 7000,
+  "unique_customers": 1576,
+  "unique_products": 25,
+  "unique_categories": 5,
+  "unique_geographies": 48,
+  "returned_transactions": 880,
+  "return_rate_pct": 12.57,
+  "avg_customer_rating": 3.09,
+  "overall_profit_margin_pct": 32.75,
+  "star_schema_counts": {
+    "dim_customer": 1576,
+    "dim_product": 25,
+    "dim_geography": 48,
+    "dim_date": 1096,
+    "fact_sales": 7000
+  },
+  "fact_summary": {
+    "row_count": 7000,
+    "total_sales": 76731189.27,
+    "total_cost": 51603306.61,
+    "total_profit": 25127882.66,
+    "total_quantity": 21068
+  }
+}

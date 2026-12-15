@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Reset Filters",
+  "name": "BookmarkResetFilters",
+  "options": {
+    "suppressActiveSection": true,
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "page01SalesOverview",
+    "filters": {
+      "byName": {}
+    },
+    "sections": {
+      "page01SalesOverview": {
+        "visualContainers": {
+          "p1_slicerOrderDate": {},
+          "p1_slicerRegion": {},
+          "p1_slicerCategory": {},
+          "p1_slicerSegment": {},
+          "p1_slicerShipMode": {}
+        }
+      }
+    }
+  }
+}

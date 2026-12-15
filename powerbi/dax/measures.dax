@@ -1,0 +1,123 @@
+// =============================================================================
+// File: powerbi/dax/measures.dax
+// Purpose: Complete DAX Measure Catalog for Sales Performance Dashboard
+// Dataset: retail_customer_sales_dataset.csv (7,000 cleaned transactions)
+// Table: _Measures
+// =============================================================================
+
+Total Sales =
+SUM ( FACT_SALES[sales] )
+
+Total Profit =
+SUM ( FACT_SALES[profit] )
+
+Total Cost =
+SUM ( FACT_SALES[cost] )
+
+Total Orders =
+DISTINCTCOUNT ( FACT_SALES[transaction_id] )
+
+Total Quantity =
+SUM ( FACT_SALES[quantity] )
+
+Average Order Value =
+DIVIDE ( [Total Sales], [Total Orders], 0 )
+
+Profit Margin % =
+DIVIDE ( [Total Profit], [Total Sales], 0 )
+
+Total Customers =
+DISTINCTCOUNT ( FACT_SALES[customer_key] )
+
+Total Products =
+DISTINCTCOUNT ( FACT_SALES[product_key] )
+
+Average Discount =
+AVERAGE ( FACT_SALES[discount] )
+
+Average Customer Rating =
+AVERAGE ( FACT_SALES[customer_rating] )
+
+Avg Delivery Days =
+AVERAGE ( FACT_SALES[delivery_days] )
+
+Total Returns =
+SUM ( FACT_SALES[return_flag] )
+
+Return Rate % =
+DIVIDE ( [Total Returns], [Total Orders], 0 )
+
+Previous Month Sales =
+CALCULATE ( [Total Sales], DATEADD ( DIM_DATE[full_date], -1, MONTH ) )
+
+MoM Sales Growth % =
+VAR PrevMonth = [Previous Month Sales]
+RETURN
+    DIVIDE ( [Total Sales] - PrevMonth, PrevMonth )
+
+Previous Year Sales =
+CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( DIM_DATE[full_date] ) )
+
+YoY Sales Growth % =
+VAR PrevYear = [Previous Year Sales]
+RETURN
+    DIVIDE ( [Total Sales] - PrevYear, PrevYear )
+
+Running Total Sales =
+CALCULATE (
+    [Total Sales],
+    FILTER (
+        ALLSELECTED ( DIM_DATE[full_date] ),
+        DIM_DATE[full_date] <= MAX ( DIM_DATE[full_date] )
+    )
+)
+
+Sales Contribution % =
+DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALLSELECTED () ), 0 )
+
+Sales by Delivery Date =
+CALCULATE ( [Total Sales], USERELATIONSHIP ( FACT_SALES[delivery_date_key], DIM_DATE[date_key] ) )
+
+Repeat Customers =
+VAR _RepeatCount =
+    COUNTROWS (
+        FILTER (
+            VALUES ( DIM_CUSTOMER[customer_key] ),
+            [Total Orders] > 1
+        )
+    )
+RETURN
+    IF ( [Total Customers] > 0, COALESCE ( _RepeatCount, 0 ) )
+
+Repeat Customer Sales % =
+VAR _RepeatSales =
+    COALESCE (
+        CALCULATE (
+            [Total Sales],
+            FILTER (
+                VALUES ( DIM_CUSTOMER[customer_key] ),
+                [Total Orders] > 1
+            )
+        ),
+        0
+    )
+RETURN
+    IF ( [Total Sales] > 0, DIVIDE ( _RepeatSales, [Total Sales], 0 ) )
+
+Product Sales Rank =
+IF (
+    ISINSCOPE ( DIM_PRODUCT[product_name] ) || ISINSCOPE ( DIM_PRODUCT[product_key] ),
+    RANKX ( ALLSELECTED ( DIM_PRODUCT ), [Total Sales], , DESC, DENSE )
+)
+
+Product Profit Rank =
+IF (
+    ISINSCOPE ( DIM_PRODUCT[product_name] ) || ISINSCOPE ( DIM_PRODUCT[product_key] ),
+    RANKX ( ALLSELECTED ( DIM_PRODUCT ), [Total Profit], , DESC, DENSE )
+)
+
+Customer Sales Rank =
+IF (
+    ISINSCOPE ( DIM_CUSTOMER[customer_id] ) || ISINSCOPE ( DIM_CUSTOMER[customer_key] ),
+    RANKX ( ALLSELECTED ( DIM_CUSTOMER ), [Total Sales], , DESC, DENSE )
+)
