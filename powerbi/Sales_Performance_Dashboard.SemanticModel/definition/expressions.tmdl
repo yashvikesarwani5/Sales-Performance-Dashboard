@@ -1,7 +1,0 @@
-expression DataFolderPath = "C:\Users\yashv\OneDrive\Desktop\Sales-Performance-Dashboard\data\processed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 11111111-2222-3333-4444-555555550001
-
-	annotation PBI_NavigationStepName = Navigation
-
-	annotation PBI_ResultType = Text
-
